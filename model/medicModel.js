@@ -11,7 +11,7 @@ class MedicoModelo {
 
     static async getAll() {
         try {
-            const result = await db.query('SELECT * FROM medico ORDER BY id');
+            const result = await db.query('SELECT * FROM medico ORDER BY idmedico');
             return result.rows;
         } catch (error) {
             console.error('Error en getAll:', error);
@@ -21,7 +21,7 @@ class MedicoModelo {
 
     static async getById(id) {
         try {
-            const result = await db.query('SELECT * FROM medico WHERE id = $1', [id]);
+            const result = await db.query('SELECT * FROM medico WHERE idmedico = $1', [id]);
             return result.rows[0];
         } catch (error) {
             console.error('Error en getById:', error);
@@ -31,9 +31,9 @@ class MedicoModelo {
 
     async save() {
         const query = `
-            INSERT INTO medico (nombre, especialidad, telefono, correo, direccion)
+            INSERT INTO medico (nombres, especialidad, telefono, correo, direccion)
             VALUES ($1, $2, $3, $4, $5)
-            RETURNING id
+            RETURNING idmedico
         `;
         const values = [this.nombre, this.especialidad, this.telefono, this.correo, this.direccion];
         try {
@@ -55,7 +55,7 @@ class MedicoModelo {
         }
 
         const setClause = fields.map((field, index) => `${field} = $${index + 1}`).join(', ');
-        const query = `UPDATE medico SET ${setClause} WHERE id = $${fields.length + 1}`;
+        const query = `UPDATE medico SET ${setClause} WHERE idmedico = $${fields.length + 1}`;
         values.push(id);
 
         try {
